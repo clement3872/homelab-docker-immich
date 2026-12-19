@@ -21,7 +21,9 @@ Browser / mobile app → VPS → WireGuard → RPi Caddy (TLS) → immich-server
 
 The Raspberry Pi 5 kernel uses 16 KB memory pages. The default Immich database image
 (`tensorchord/pgvecto-rs`) is incompatible with it, so this stack uses
-`pgvector/pgvector:pg16` instead.
+`pgvector/pgvector:0.8.7-pg16` instead. The version is pinned on purpose: the
+floating `pg16` tag moved to pgvector 1.0.0, which Immich does not support yet
+(see immich-app/immich#34023).
 
 ## First boot
 
